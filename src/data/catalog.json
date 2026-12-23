@@ -1,0 +1,41 @@
+{
+  "difficulty": {
+    "easy": { "label": "簡單", "exp": 5, "coins": 3, "items": { "wood": 1 } },
+    "normal": { "label": "普通", "exp": 10, "coins": 5, "items": { "wood": 1, "stone": 1 } },
+    "complex": { "label": "複雜", "exp": 20, "coins": 10, "items": { "wood": 2, "stone": 2 } },
+    "important": { "label": "重要", "exp": 30, "coins": 15, "items": { "wood": 3, "stone": 2 } }
+  },
+  "bonusExp": 15,
+  "levelUpItems": { "seed": 1 },
+  "buildings": [
+    { "id": "house", "name": "初始小屋", "level": 1, "x": 24.5, "y": 50, "width": 33, "cost": {}, "art": "house-starter", "description": "你在日和町的家。不管今天做了多少，都可以回來休息。" },
+    { "id": "store", "name": "雜貨店", "level": 2, "x": 77.5, "y": 52, "width": 33, "cost": { "coins": 40, "wood": 6, "stone": 4 }, "art": "building-store", "description": "賣著種子、家具和小擺飾，老闆娘什麼都記得。" },
+    { "id": "garden", "name": "花園小屋", "level": 3, "x": 22, "y": 75.5, "width": 32, "cost": { "coins": 60, "wood": 8, "stone": 6 }, "art": "building-garden", "description": "多了三塊花圃，可以同時照顧六株花。" },
+    { "id": "cafe", "name": "咖啡廳", "level": 5, "x": 80, "y": 69.5, "width": 33, "cost": { "coins": 150, "wood": 20, "stone": 14 }, "art": "building-cafe", "description": "午後會飄出肉桂的味道，窗邊的位子留給你。" },
+    { "id": "library", "name": "圖書館", "level": 7, "x": 50, "y": 36.5, "width": 23, "cost": { "coins": 240, "wood": 30, "stone": 24 }, "art": "building-library", "description": "收著小鎮的每一頁日子，很安靜。" },
+    { "id": "plaza", "name": "廣場", "level": 10, "x": 55, "y": 83, "width": 31, "cost": { "coins": 360, "wood": 40, "stone": 40 }, "art": "building-plaza", "description": "大家會在噴泉旁邊聊天、曬太陽。" }
+  ],
+  "items": [
+    { "id": "wood", "name": "木材", "category": "material", "art": "item-wood", "description": "完成任務會得到，用來蓋房子。" },
+    { "id": "stone", "name": "石頭", "category": "material", "art": "item-stone", "description": "完成普通以上的任務會得到，用來打地基。" },
+    { "id": "seed", "name": "種子", "category": "material", "art": "item-seed", "price": { "coins": 5 }, "description": "種進花圃，一天後會開花。升級時也會收到一包。" },
+    { "id": "flower", "name": "花朵", "category": "material", "art": "item-flower", "description": "從花圃收成，可以換花朵裝飾。" },
+    { "id": "flower-patch", "name": "野花叢", "category": "decor", "art": "decor-flower-patch", "width": 17, "price": { "coins": 5 }, "description": "路邊的一小叢，風吹過會搖。" },
+    { "id": "mailbox", "name": "紅頂信箱", "category": "decor", "art": "decor-mailbox", "width": 9, "price": { "coins": 12 }, "description": "等著收小鎮郵差送來的信。" },
+    { "id": "bench", "name": "木長椅", "category": "furniture", "art": "furniture-bench", "width": 15, "price": { "coins": 15 }, "description": "走累了就坐一下。" },
+    { "id": "lantern", "name": "暖光路燈", "category": "decor", "art": "decor-lantern", "width": 8, "price": { "coins": 20 }, "description": "天黑以後會亮起來。" },
+    { "id": "garden-table", "name": "庭園桌椅", "category": "furniture", "art": "furniture-garden-table", "width": 17, "price": { "coins": 35 }, "description": "適合一壺茶和一本書。" },
+    { "id": "well", "name": "小水井", "category": "decor", "art": "decor-well", "width": 14, "price": { "coins": 45 }, "description": "井水很涼，花都靠它。" },
+    { "id": "flower-arch", "name": "花拱門", "category": "decor", "art": "decor-flower-arch", "width": 17, "price": { "coins": 10, "flower": 4 }, "description": "用自己種的花紮成的拱門。" },
+    { "id": "cat", "name": "三花貓", "category": "collectible", "art": "character-cat", "width": 12, "price": { "coins": 60 }, "description": "牠決定住下來了，沒有問過任何人。" }
+  ],
+  "crops": [
+    { "id": "daisy", "name": "小雛菊", "seedItem": "seed", "growHours": 24, "yield": 2 }
+  ],
+  "plots": { "base": 3, "withGarden": 6 },
+  "slots": [
+    { "id": "s1", "x": 48, "y": 46 }, { "id": "s2", "x": 57, "y": 58 }, { "id": "s3", "x": 6, "y": 54 }, { "id": "s4", "x": 94, "y": 56 },
+    { "id": "s5", "x": 34, "y": 57 }, { "id": "s6", "x": 68, "y": 74 }, { "id": "s7", "x": 43, "y": 76 }, { "id": "s8", "x": 92, "y": 78 },
+    { "id": "s9", "x": 8, "y": 84 }, { "id": "s10", "x": 27, "y": 84 }, { "id": "s11", "x": 55, "y": 94 }, { "id": "s12", "x": 72, "y": 86 }
+  ]
+}

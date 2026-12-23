@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource/lxgw-wenkai-tc/700.css";
+
+@theme {
+  --color-bg: #f8f5ec;
+  --color-sage: #a8b99b;
+  --color-sage-soft: #e3ead9;
+  --color-sage-deep: #5f7353;
+  --color-butter: #f1d99d;
+  --color-butter-soft: #fbf0d2;
+  --color-coral: #d99a84;
+  --color-coral-soft: #f8e3da;
+  --color-coral-deep: #a2563e;
+  --color-haze: #9db4bf;
+  --color-haze-soft: #e0e9ec;
+  --color-ink: #514b43;
+  --color-ink-soft: #766d61;
+  --color-line: #e4dcc9;
+  --color-card: #fffdf8;
+  --color-wood: #c9ab83;
+  --color-wood-deep: #8c6e53;
+  --font-sans: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-story: "LXGW WenKai TC", "PingFang TC", "Noto Sans TC", sans-serif;
+  --shadow-page: 0 1px 0 #e4dcc9, 0 10px 24px -16px rgb(110 90 60 / 0.45);
+  --shadow-sheet: 0 -12px 40px -12px rgb(81 75 67 / 0.35);
+}
+
+html { background: var(--color-bg); -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  background-image: url("/assets/placeholder/paper.webp");
+  background-size: 320px;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { font-family: var(--font-story); font-weight: 700; line-height: 1.35; }
+button, a, label, summary { touch-action: manipulation; }
+button:not(:disabled), label:has(input), select, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-sage-deep); outline-offset: 2px; border-radius: 6px; }
+
+/* iOS 會放大字級小於 16px 的輸入框 */
+input, select, textarea { font-size: 16px; min-width: 0; }
+
+@utility page {
+  background: var(--color-card);
+  border-radius: 18px 14px 20px 15px;
+  box-shadow: var(--shadow-page);
+}
+@utility field {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  background: #fff;
+  border: 1.5px solid var(--color-line);
+  border-radius: 12px;
+  color: var(--color-ink);
+  &:focus { outline: none; border-color: var(--color-sage-deep); }
+  &::placeholder { color: #a39a8c; }
+}
+@utility woodgrain {
+  background-color: #ecdcc0;
+  background-image: repeating-linear-gradient(92deg, rgb(140 110 83 / 0.09) 0 1px, transparent 1px 9px, rgb(140 110 83 / 0.06) 9px 10px, transparent 10px 23px);
+}
+@utility scroll-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } }
+@keyframes bloom-in { 0% { transform: scale(0.2) rotate(-40deg); } 70% { transform: scale(1.15); } }
+@keyframes settle { from { transform: translate(-50%, -112%) scale(0.92); opacity: 0; } }
+.sheet-in { animation: sheet-in 0.24s ease-out; }
+.bloom-in { animation: bloom-in 0.5s ease-out; }
+.settle { animation: settle 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* 主角與對話框 */
+@keyframes hop { 30% { transform: translateY(-9px) rotate(-2deg); } 60% { transform: none; } 78% { transform: translateY(-3px); } }
+.hop { animation: hop 0.5s ease-out; transform-origin: bottom; }
+.speech {
+  position: relative; display: block; padding: 8px 14px 10px; font-size: 15px; line-height: 1.5; text-align: left; color: var(--color-ink);
+  background: var(--color-card); border: 1.5px solid var(--color-line); border-radius: 18px 15px 19px 16px;
+}
+.speech.absolute { position: absolute; }
+.speech::after { content: ""; position: absolute; width: 12px; height: 12px; background: inherit; border: inherit; border-width: 0 0 1.5px 1.5px; }
+.speech-left::after { left: -7.5px; bottom: 16px; transform: rotate(45deg); }
+.speech-right::after { right: -7.5px; top: 26px; transform: rotate(225deg); }
+.speech-down::after { left: calc(50% - 6px); bottom: -7.5px; transform: rotate(-45deg); }
