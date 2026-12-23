@@ -78,7 +78,7 @@ with sync_playwright() as p:
     pg.goto(URL + "/inventory"); shot("18-inventory"); pg.goto(URL + "/review"); pg.wait_for_timeout(300); pg.screenshot(path=str(OUT / "19-review.png"), full_page=True); pg.goto(URL + "/settings"); shot("20-settings")
     before = data(); pg.reload(); pg.wait_for_timeout(300); assert data() == before; ok("重新整理資料還在")
 
-    pg.goto(URL + "/design/assets-checklist"); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); pg.wait_for_timeout(500); shot("21-assets"); pg.get_by_label("木長椅的狀態").select_option("生成中"); pg.get_by_label("庭園桌椅已完成").check(); pg.reload(); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); expect(pg.get_by_label("木長椅的狀態")).to_have_value("generating"); ok("素材清單狀態會保存")
+    pg.goto(URL + "/design/assets-checklist"); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); pg.wait_for_timeout(500); shot("21-assets"); pg.get_by_label("小水井的狀態").select_option("生成中"); pg.get_by_label("花拱門已完成").check(); pg.reload(); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); expect(pg.get_by_label("小水井的狀態")).to_have_value("generating"); ok("素材清單狀態會保存")
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (400, 400), "white"); ImageDraw.Draw(im).ellipse((100, 100, 300, 300), fill="#A8B99B"); ImageDraw.Draw(im).ellipse((170, 170, 230, 230), fill="white"); im.save("/tmp/t.png")
     pg.get_by_role("button", name="打開木材").click(); pg.locator("dialog input[type=file]").set_input_files("/tmp/t.png")
@@ -90,7 +90,7 @@ with sync_playwright() as p:
     c.set_offline(True); n0 = len(errs)
     for path, text in [("/", "今日待辦"), ("/calendar", "檢視方式"), ("/town", "小鎮成長"), ("/review", "最近七天")]:
         pg.goto(URL + path); pg.wait_for_timeout(300); assert text in pg.content(), path
-    assert pg.evaluate("fetch('/assets/placeholder/town-main-day.webp').then(r=>r.ok)"); pg.goto(URL + "/tasks"); pg.get_by_role("button", name="新增", exact=True).last.click(); pg.get_by_label("寫一句話就好").fill("離線寫的事"); pg.get_by_role("button", name="下一步").click(); pg.get_by_role("button", name="新增待辦").click(); shot("22-offline")
+    assert pg.evaluate("fetch('/assets/town/town-main-winter.webp').then(r=>r.ok)"); pg.goto(URL + "/tasks"); pg.get_by_role("button", name="新增", exact=True).last.click(); pg.get_by_label("寫一句話就好").fill("離線寫的事"); pg.get_by_role("button", name="下一步").click(); pg.get_by_role("button", name="新增待辦").click(); shot("22-offline")
     nav("月曆"); expect(pg.get_by_role("heading", name=re.compile("12 月"))).to_be_visible(timeout=8000); pg.goto(URL + "/nowhere"); expect(pg.get_by_text("現在沒有網路")).to_be_visible(); c.set_offline(False); del errs[n0:]
     assert any(t["title"] == "離線寫的事" for t in data()["tasks"]); ok("離線可開啟、可新增、不遺失")
 

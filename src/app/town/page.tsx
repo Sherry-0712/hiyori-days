@@ -40,7 +40,7 @@ function Town() {
             <div className="min-w-0 flex-1"><div role="progressbar" aria-label="經驗值" aria-valuenow={exp} aria-valuemax={need} className="h-2.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-sage transition-[width] duration-500" style={{ width: `${(exp / need) * 100}%` }} /></div><p className="mt-0.5 text-xs tabular-nums text-ink-soft">{exp} / {need} EXP</p></div>
             <span className="flex items-center gap-1 font-semibold tabular-nums"><Art id="item-coin" alt="金幣" className="size-7" />{coins}</span>
           </div>
-          {!placing && <Companion page="town" align="center" size="h-auto w-full" className="absolute left-[46%] top-[64%] z-[205] w-[12.5%] -translate-x-1/2 -translate-y-full" />}
+          {!placing && <Companion page="town" align="center" size="h-auto w-full" className="absolute left-[46%] top-[64%] z-[205] w-[10.5%] -translate-x-1/2 -translate-y-full" />}
           {placing && <div className="absolute inset-x-3 bottom-3 z-[210] flex items-center gap-3 rounded-2xl bg-card px-3 py-2 shadow"><Art id={placing.art} className="size-11" /><p className="flex-1 text-sm">點一個位置，把{placing.name}放下來</p><Button variant="outline" onClick={stop}>取消</Button></div>}
         </div>
       </div>
