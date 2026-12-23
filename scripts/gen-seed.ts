@@ -1,5 +1,6 @@
 /** 由 src/data/catalog.json 產生資料庫目錄資料，確保前後端數值一致。執行：npm run gen:seed */
 import { writeFileSync } from "node:fs";
+import achievements from "../src/data/achievements.json";
 import c from "../src/data/catalog.json";
 
 const q = (v: unknown) => `'${(typeof v === "string" ? v : JSON.stringify(v)).replaceAll("'", "''")}'`;
@@ -16,6 +17,10 @@ on conflict (id) do update set name = excluded.name, unlock_level = excluded.unl
 insert into public.crop_definitions (id, name, seed_item_id, grow_hours, yield) values
 ${rows(c.crops.map((x) => [q(x.id), q(x.name), q(x.seedItem), String(x.growHours), String(x.yield)]))}
 on conflict (id) do update set name = excluded.name, grow_hours = excluded.grow_hours, yield = excluded.yield;
+
+insert into public.achievements (id, name, description, rule) values
+${rows(achievements.map((a) => [q(a.id), q(a.name), q(a.description), q({ target: a.target })]))}
+on conflict (id) do update set name = excluded.name, description = excluded.description, rule = excluded.rule;
 
 create schema if not exists private;
 create table if not exists private.difficulty_rewards (difficulty text primary key, exp integer not null, coins integer not null, items jsonb not null);

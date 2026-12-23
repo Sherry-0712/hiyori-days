@@ -1,4 +1,4 @@
--- 日和町：四個 migration 合併版
+-- 日和町：所有 migration 合併版
 -- 日和町 Hiyori Days：資料表、索引、外鍵
 -- 每張使用者資料表都有 user_id；跨表外鍵一律帶上 user_id，資料庫層面就擋掉引用別人的資料。
 
@@ -299,6 +299,29 @@ insert into public.crop_definitions (id, name, seed_item_id, grow_hours, yield) 
   ('daisy', '小雛菊', 'seed', 24, 2)
 on conflict (id) do update set name = excluded.name, grow_hours = excluded.grow_hours, yield = excluded.yield;
 
+insert into public.achievements (id, name, description, rule) values
+  ('first-task', '第一件小事', '完成第一件任務', '{"target":1}'),
+  ('tasks-10', '慢慢上手', '完成 10 件任務', '{"target":10}'),
+  ('tasks-50', '可靠的人', '完成 50 件任務', '{"target":50}'),
+  ('tasks-100', '日子的匠人', '完成 100 件任務', '{"target":100}'),
+  ('shopping', '一樣不漏', '把一張採買清單買齊', '{"target":1}'),
+  ('reservation', '準時赴約', '完成一次預約', '{"target":1}'),
+  ('late-is-fine', '晚一點也沒關係', '延期過的任務，後來完成了', '{"target":1}'),
+  ('together', '一起的時光', '和別人赴了 3 次約', '{"target":3}'),
+  ('first-build', '小鎮動工', '蓋好第一棟新建築', '{"target":1}'),
+  ('all-build', '完整的小鎮', '六棟建築都蓋好了', '{"target":6}'),
+  ('level-5', '小鎮長大了', '升到 Lv.5', '{"target":5}'),
+  ('level-10', '熱鬧的廣場', '升到 Lv.10', '{"target":10}'),
+  ('first-decor', '佈置的開始', '在小鎮擺上第一件東西', '{"target":1}'),
+  ('all-decor', '每個角落', '12 個位置都擺滿了', '{"target":12}'),
+  ('first-harvest', '開花了', '第一次收成花朵', '{"target":1}'),
+  ('harvest-10', '綠手指', '收成 10 次', '{"target":10}'),
+  ('cat', '貓選的家', '三花貓住進小鎮', '{"target":1}'),
+  ('letters-7', '郵差的朋友', '看過 7 封信', '{"target":7}'),
+  ('weekly-1', '寫下來的一週', '寫了第一篇每週回顧', '{"target":1}'),
+  ('weekly-8', '日子的書', '寫了 8 篇每週回顧', '{"target":8}')
+on conflict (id) do update set name = excluded.name, description = excluded.description, rule = excluded.rule;
+
 create schema if not exists private;
 create table if not exists private.difficulty_rewards (difficulty text primary key, exp integer not null, coins integer not null, items jsonb not null);
 insert into private.difficulty_rewards (difficulty, exp, coins, items) values
@@ -567,3 +590,20 @@ grant execute on function
   public.place_decoration(uuid, text, text), public.remove_decoration(uuid), public.plant_seed(uuid, integer, text), public.harvest_plant(uuid),
   public.set_event_participants(uuid, uuid[])
 to authenticated;
+-- 每日信件；成就改由本人寫入（徽章沒有金幣或 EXP，不影響遊戲貨幣）
+create table public.daily_letters (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  letter_date date not null,
+  paragraphs text[] not null default '{}',
+  read_at timestamptz not null default now(),
+  unique (user_id, letter_date)
+);
+alter table public.daily_letters enable row level security;
+revoke all on public.daily_letters from anon, authenticated;
+grant select, insert, update, delete on public.daily_letters to authenticated;
+create policy "own rows" on public.daily_letters for all to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+grant insert, update on public.user_achievements to authenticated;
+create policy "add own rows" on public.user_achievements for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "update own rows" on public.user_achievements for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);

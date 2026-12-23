@@ -8,7 +8,7 @@ import { store } from "@/lib/store/store";
 import { Art } from "../ui/art";
 import { Button, Sheet } from "../ui/kit";
 
-interface Toast { id: number; text: string; reward?: Reward | null; undo?: () => void; error?: boolean }
+interface Toast { id: number; text: string; reward?: Reward | null; undo?: () => void; error?: boolean; link?: { href: string; label: string } }
 interface ConfirmOptions { title: string; body: string; confirm: string; danger?: boolean }
 interface Feedback {
   toast: (text: string, o?: Omit<Toast, "id" | "text">) => void;
@@ -62,6 +62,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
               {t.text}
               {t.reward && <div className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-butter"><span>+{t.reward.exp} EXP</span><span>+{t.reward.coins} 金幣</span>{Object.entries(t.reward.items).map(([k, v]) => <span key={k}>+{v} {itemType(k)?.name}</span>)}</div>}
             </div>
+            {t.link && <Link href={t.link.href} className="grid min-h-10 shrink-0 place-items-center rounded-lg px-2 text-[15px] font-semibold text-butter underline underline-offset-4">{t.link.label}</Link>}
             {t.undo && <button type="button" className="min-h-10 shrink-0 rounded-lg px-2 text-[15px] font-semibold text-butter underline underline-offset-4" onClick={() => { setToasts((x) => x.filter((y) => y.id !== t.id)); t.undo!(); }}>復原</button>}
           </div>
         ))}

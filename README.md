@@ -44,6 +44,8 @@ npm run dev      # http://localhost:3000
 | `src/lib/game.ts` | 遊戲規則（Demo 直接使用；雲端只作即時預覽） |
 | `src/lib/store/` | 資料存取層：狀態、Supabase、離線佇列、所有寫入動作 |
 | `src/data/catalog.json` | 建築、道具、獎勵數值。改完跑 `npm run gen:seed` 更新資料庫目錄 |
+| `src/data/achievements.json`、`src/lib/achievements.ts` | 成就清單與達成條件 |
+| `src/lib/letter.ts`、`weekly.ts`、`companion.ts` | 每日信件、每週回顧、主角台詞 |
 | `src/data/assets.json` | 美術資產清單與 Prompt |
 | `supabase/migrations/` | 資料表、目錄、獎勵函式、RLS |
 | `scripts/art/` | 產生暫代插畫的程式 |
@@ -59,4 +61,4 @@ npm run build && npm start   # 另開終端機跑 python3 tests/e2e/flow.py
 ## 已知範圍
 - 提醒在 App 開著或背景執行時才會跳；完全關閉時要靠行程的「加到手機行事曆」。
 - 頭像在裝置上縮成 160px 後直接存進資料庫，沒有使用 Supabase Storage。
-- 成就、居民、季節裝飾、花店屬於 Phase 3，資料表或素材欄位已預留。
+- 居民互動、季節裝飾、花店屬於之後的階段，資料表或素材欄位已預留。

@@ -1,4 +1,4 @@
-import { addDays, startOfMonth, startOfWeek, zonedParts } from "./date";
+import { addDays, reviewWeek, startOfMonth, zonedParts } from "./date";
 import type { AppData } from "./types";
 
 export function reviewStats(data: AppData, today: string) {
@@ -16,7 +16,7 @@ export function reviewStats(data: AppData, today: string) {
   }
   const postponed = data.tasks.filter((t) => t.postponeCount > 0);
   return {
-    today: count(today), week: count(startOfWeek(today)), month: count(startOfMonth(today)), total: done.length,
+    today: count(today), week: count(reviewWeek(today)), month: count(startOfMonth(today)), total: done.length,
     last7: Array.from({ length: 7 }, (_, i) => { const d = addDays(today, i - 6); return { day: d, count: count(d, d) }; }),
     kinds,
     categories: [...categories].sort((a, b) => b[1] - a[1]),

@@ -50,11 +50,12 @@ async function all(table: string, order: string): Promise<Record<string, unknown
 
 export async function fetchAll(timezone: string): Promise<AppData> {
   check(await supabase().rpc("ensure_player", { p_timezone: timezone }));
-  const [profile, tasks, items, reservations, events, people, participants, notifications, stats, inventory, buildings, decorations, plants, txs] =
+  const [profile, tasks, items, reservations, events, people, participants, notifications, stats, inventory, buildings, decorations, plants, txs, letters, weekly, achievements] =
     await Promise.all([
       all("user_profiles", "user_id"), all("tasks", "id"), all("task_items", "id"), all("reservation_details", "task_id"), all("calendar_events", "id"),
       all("people", "id"), all("event_participants", "event_id"), all("notifications", "id"), all("player_stats", "user_id"), all("inventory", "item_type_id"),
       all("town_buildings", "id"), all("town_decorations", "id"), all("farm_plants", "id"), all("reward_transactions", "id"),
+      all("daily_letters", "id"), all("weekly_reviews", "id"), all("user_achievements", "achievement_id"),
     ]);
   const base = emptyData(timezone);
   return {
@@ -75,10 +76,13 @@ export async function fetchAll(timezone: string): Promise<AppData> {
     decorations: decorations.map((r) => camelRow(r)),
     plants: plants.map((r) => camelRow(r)),
     transactions: txs.map((r) => camelRow(r)),
+    letters: letters.map((r) => camelRow(r)),
+    weeklyReviews: weekly.map((r) => camelRow(r)),
+    achievements: achievements.map((r) => camelRow(r)),
   };
 }
 
-const CONFLICT: Record<string, string> = { reservation_details: "task_id", user_profiles: "user_id" };
+const CONFLICT: Record<string, string> = { reservation_details: "task_id", user_profiles: "user_id", daily_letters: "user_id,letter_date", weekly_reviews: "user_id,week_start", user_achievements: "user_id,achievement_id" };
 
 export async function sendOp(op: Op, userId: string): Promise<void> {
   const db = supabase();

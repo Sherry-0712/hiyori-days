@@ -184,3 +184,17 @@ S("ui-empty", 600, 420, () => wash() + path(mound, "#BFCCA3", soft) + tree(450, 
 S("ui-task-complete", 600, 420, () => wash(C.butter) + path(mound, "#BFCCA3", soft) + heroAt(290, 382, 270, "wave") + use("character-cat", 380, 384, 110) + flowers(110, 350, 380, 30, 16, 11));
 S("ui-level-up", 600, 420, () => wash(C.butter) + path(mound, "#BFCCA3", soft) + use("house-starter", 210, 388, 270) + heroAt(170, 388, 210, "wave") + path("M60 60Q300 130 540 50", "none", { sw: 3 }) + Array.from({ length: 11 }, (_, i) => { const t = (i + 0.5) / 11, x = 60 + 480 * t, y = (1 - t) ** 2 * 60 + 2 * t * (1 - t) * 130 + t * t * 50; return poly([[x - 13, y], [x + 13, y], [x, y + 25]], [C.coral, C.butter, C.sage, C.blue][i % 4]); }).join(""));
 S("ui-town-unlock", 600, 420, () => wash(C.pink) + path(mound, "#BFCCA3", soft) + use("decor-flower-arch", 160, 384, 290) + heroAt(302, 384, 205, "wave"));
+
+// 郵差暫代圖：沿用主角的比例
+S("character-postman", 256, 344, () => {
+  const skin = "#F7DEC6", hair = "#7D6048";
+  const arm = (d) => path(d, "none", { stroke: C.ink, sw: 21, so: 0.55 }) + path(d, "none", { stroke: C.sageD, sw: 17, so: 1 });
+  let s = shadow(122, 326, 62, 11) + path("M98 250v64q-14 0 -14 10h34v-74ZM126 250v74h34q0 -10 -14 -10v-64Z", "#8A7A66");
+  s += path("M90 176q-8 40 -8 80q40 14 80 0q0 -40 -8 -80Z", C.sageD) + line([122, 184], [122, 258], { so: 0.4 }) + [200, 220, 240].map((y) => ell(128, y, 3, 3, C.butter)).join("");
+  s += path("M96 172q26 16 50 0l4 12q-28 14 -58 0Z", C.coral) + path("M150 180L88 246", "none", { stroke: C.woodD, sw: 6, so: 0.95 }) + path("M62 236h48v38q-24 8 -48 0Z", C.wood) + path("M62 236h48l-6 18q-18 6 -36 0Z", C.woodD);
+  s += path("M62 100q-6 44 14 62h92q18 -18 12 -62Z", hair) + ell(121, 114, 58, 54, skin) + path("M64 104q4 -40 58 -42q52 2 56 42q-20 -20 -34 -22q-14 14 -44 14q-24 -2 -36 8Z", hair);
+  s += ell(98, 122, 6, 8, C.ink, { so: 1 }) + ell(144, 122, 6, 8, C.ink, { so: 1 }) + ell(100, 119, 2, 2.6, "#fff", soft) + ell(146, 119, 2, 2.6, "#fff", soft) + path("M111 138q10 9 20 0", "none", { sw: 2.6, so: 0.9 }) + ell(84, 136, 10, 6, C.pink, { so: 0, op: 0.85 }) + ell(158, 136, 10, 6, C.pink, { so: 0, op: 0.85 });
+  s += path("M62 78q0 -46 60 -46t60 46q-60 -16 -120 0Z", C.sage) + path("M62 78q60 -18 120 0l0 10q-60 -16 -120 0Z", C.sageD) + path("M76 84q46 -14 92 0q-10 14 -46 14t-46 -14Z", C.woodD) + ell(122, 56, 9, 9, C.butter);
+  s += arm("M94 190Q76 210 82 232") + ell(82, 236, 9, 9, skin) + arm("M150 190Q184 190 192 172") + poly([[172, 134], [226, 128], [230, 164], [176, 170]], C.cream) + path("M172 134L202 152L226 128", "none") + ell(202, 152, 6, 6, C.coral) + ell(190, 170, 9, 9, skin);
+  return s;
+});

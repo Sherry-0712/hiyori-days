@@ -2,9 +2,9 @@
 import { addDays, nextOccurrence, zonedParts } from "../date";
 import * as game from "../game";
 import { newId } from "../id";
-import type { AppData, AppNotification, CalendarEvent, Person, Profile, ReservationDetails, Task, TaskItem } from "../types";
+import type { AppData, AppNotification, CalendarEvent, Letter, Person, Profile, ReservationDetails, Task, TaskItem, WeeklyReview } from "../types";
 import { snakeRow } from "./cloud";
-import { type OpInput, store } from "./store";
+import { type OpInput, normalize, store } from "./store";
 
 const up = (table: string, row: object, label: string): OpInput => ({ type: "upsert", table, row: snakeRow(row), label });
 const del = (table: string, match: Record<string, unknown>, label: string): OpInput => ({ type: "delete", table, match, label });
@@ -179,6 +179,25 @@ export function saveProfile(p: Profile) {
   store.commit((data) => ({ data: { ...data, profile: p }, ops: [up("user_profiles", p, "個人設定")] }));
 }
 
+// ── 信件、回顧、成就 ──
+export function saveLetter(letter: Letter) {
+  store.commit((d) => d.letters.some((l) => l.letterDate === letter.letterDate) ? { data: d }
+    : { data: { ...d, letters: [...d.letters, letter] }, ops: [up("daily_letters", letter, "每日信件")] });
+}
+export function saveWeeklyNote(weekStart: string, note: string) {
+  store.commit((d) => {
+    const old = d.weeklyReviews.find((w) => w.weekStart === weekStart);
+    const row: WeeklyReview = { id: old?.id ?? newId(), weekStart, note, createdAt: old?.createdAt ?? now() };
+    return { data: { ...d, weeklyReviews: put(d.weeklyReviews, row) }, ops: [up("weekly_reviews", row, "每週回顧")] };
+  });
+}
+export function unlockAchievements(ids: string[]) {
+  store.commit((d) => {
+    const rows = ids.filter((id) => !d.achievements.some((a) => a.achievementId === id)).map((achievementId) => ({ achievementId, unlockedAt: now() }));
+    return { data: { ...d, achievements: [...d.achievements, ...rows] }, ops: rows.map((r) => up("user_achievements", r, "成就")) };
+  });
+}
+
 // ── 小鎮 ──
 export const buildBuilding = (typeId: string) =>
   store.commit((d) => ({ data: game.build(d, typeId, new Date()), ops: [rpc("build_building", { p_type: typeId }, "建造")] }));
@@ -201,7 +220,8 @@ export const harvestPlant = (id: string) => store.commit((d) => ({ data: game.ha
 
 // ── 備份 ──
 /** Demo Mode 完整還原；雲端只匯入生活資料，遊戲進度由伺服器計算，不能匯入。 */
-export function importData(input: AppData) {
+export function importData(raw: AppData) {
+  const input = normalize(raw);
   if (store.getState().mode === "demo") { store.resetDemo(input); return; }
   store.commit((data: AppData) => {
     const merge = <T extends { id: string }>(a: T[], b: T[]) => b.reduce(put, a);

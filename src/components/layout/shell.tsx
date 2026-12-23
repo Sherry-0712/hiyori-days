@@ -12,6 +12,8 @@ import { EntryProvider, useEntry } from "../entry/entry-provider";
 import { Login } from "../login";
 import { Art } from "../ui/art";
 import { Button, Empty, IconButton, Loading, Sheet } from "../ui/kit";
+import { AchievementWatcher } from "./achievement-watcher";
+import { MailboxProvider } from "./mailbox";
 import { Welcome } from "./welcome";
 import { FeedbackProvider, useFeedback } from "./feedback";
 
@@ -40,7 +42,7 @@ function Gate({ path, children }: { path: string; children: ReactNode }) {
   if (s.status === "signed-out") return <Login />;
   if (s.status === "error") return <ErrorPanel />;
   if (s.status === "loading" || !s.data) return <Frame path={path}><Loading /></Frame>;
-  return <EntryProvider><Reminders /><Welcome /><Frame path={path} ready>{children}</Frame></EntryProvider>;
+  return <EntryProvider><MailboxProvider><Reminders /><AchievementWatcher /><Welcome /><Frame path={path} ready>{children}</Frame></MailboxProvider></EntryProvider>;
 }
 
 function Frame({ path, ready, children }: { path: string; ready?: boolean; children: ReactNode }) {

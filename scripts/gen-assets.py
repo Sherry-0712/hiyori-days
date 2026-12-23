@@ -51,17 +51,17 @@ R = "角色"
 for id, n, use, kw, u in [
  ("character-cat", "三花貓", "商店收藏品、完成插畫", "圓滾滾坐著的三花貓，白底帶珊瑚橘與咖啡色斑塊，瞇著眼睛微笑，臉頰粉粉的", True),
  ("character-rabbit", "兔子", "預留：Phase 3 的小鎮居民", "站著的奶茶色小兔子，圍著鼠尾草綠圍巾，溫和的表情", False),
- ("character-postman", "小鎮郵差", "預留：Phase 3 每日信件", "年輕的小鎮郵差，短棕髮，鼠尾草綠制服和郵差帽，斜背皮革郵差包，手上拿著一封信，溫柔微笑，全身立繪", False),
+ ("character-postman", "小鎮郵差", "每日信件", "二頭身比例的 Q 版年輕郵差，短棕髮，深棕色圓眼睛，臉頰淡淡粉紅，戴鼠尾草綠郵差帽，鼠尾草綠制服，珊瑚粉色領巾，斜背棕色皮革郵差包，手上拿著一封奶油色的信，溫柔微笑，正面站立，全身入鏡", True),
  ("character-villager", "小鎮居民", "預留：Phase 3 居民互動", "親切的雜貨店老闆娘，灰棕色低髮髻，奶油色圍裙搭珊瑚粉上衣，提著一籃花，全身立繪", False),
  ("character-animals", "小動物", "預留：Phase 3 季節裝飾", "一隻圓胖的小鳥和一隻抱著橡果的松鼠並排站著", False)]:
-    a(id, n, R, use, "遊戲角色素材", kw, SQ, "characters", True, id if u else "", u)
+    a(id, n, R, use, "遊戲角色立繪" if id == "character-postman" else "遊戲角色素材", kw, "9:16 直式（768×1376 可以，1080×1920 以上更好）" if id == "character-postman" else SQ, "characters", True, id if u else "", u, person=id == "character-postman")
 U = "UI 插畫"
 for id, n, use, kw in [
  ("ui-task-complete", "任務完成", "今日事項全部完成時", "主角站在開滿小花的草地上開心舉起雙手，三花貓坐在腳邊，周圍飄著幾朵花"),
  ("ui-level-up", "升級", "升級視窗", "主角站在紅瓦小屋前面揮手慶祝，上方掛著彩色三角旗串，周圍開滿花"),
  ("ui-reward", "獲得獎勵", "回顧頁小鎮紀錄", "草地上放著木材、一枚金幣和一袋種子"),
  ("ui-empty", "空狀態", "沒有資料的頁面", "主角坐在安靜的草地上，手裡捧著一杯熱茶，旁邊有一棵樹和一叢花"),
- ("ui-letter", "每日信件", "提醒清單", "一封奶油色信封，用珊瑚粉色花朵封蠟封口"),
+ ("ui-letter", "每日信件", "首頁信件、提醒清單", "一封奶油色信封，用珊瑚粉色花朵封蠟封口"),
  ("ui-town-unlock", "小鎮解鎖", "建築蓋好時", "爬滿花的拱門，主角站在拱門下張開雙手歡迎")]:
     a(id, n, U, use, "網站插圖", kw + "，插圖邊緣自然暈開到純白背景", UI if id != "ui-letter" else SQ, "ui")
 a("app-icon", "App 圖示", U, "手機主畫面圖示（換圖後需重新產生 public/icons）", "App 圖示", "紅瓦奶油色小屋坐落在鼠尾草綠的小山坡上，淡藍綠天空與奶油黃的太陽，主體置中、邊緣留空間，滿版不要圓角", SQ, "ui", False, "", False)

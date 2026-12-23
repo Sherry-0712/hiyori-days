@@ -148,6 +148,27 @@ export interface RewardTransaction {
   createdAt: string;
 }
 
+/** 每日信件：打開的當下寫定內容，之後重看不會變 */
+export interface Letter {
+  id: string;
+  letterDate: string;
+  paragraphs: string[];
+  readAt: string;
+}
+
+export interface WeeklyReview {
+  id: string;
+  /** 該週的星期一 */
+  weekStart: string;
+  note: string;
+  createdAt: string;
+}
+
+export interface UnlockedAchievement {
+  achievementId: string;
+  unlockedAt: string;
+}
+
 export interface AppData {
   version: 1;
   profile: Profile;
@@ -163,4 +184,7 @@ export interface AppData {
   decorations: TownDecoration[];
   plants: FarmPlant[];
   transactions: RewardTransaction[];
+  letters: Letter[];
+  weeklyReviews: WeeklyReview[];
+  achievements: UnlockedAchievement[];
 }

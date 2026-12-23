@@ -27,6 +27,29 @@ insert into public.crop_definitions (id, name, seed_item_id, grow_hours, yield) 
   ('daisy', '小雛菊', 'seed', 24, 2)
 on conflict (id) do update set name = excluded.name, grow_hours = excluded.grow_hours, yield = excluded.yield;
 
+insert into public.achievements (id, name, description, rule) values
+  ('first-task', '第一件小事', '完成第一件任務', '{"target":1}'),
+  ('tasks-10', '慢慢上手', '完成 10 件任務', '{"target":10}'),
+  ('tasks-50', '可靠的人', '完成 50 件任務', '{"target":50}'),
+  ('tasks-100', '日子的匠人', '完成 100 件任務', '{"target":100}'),
+  ('shopping', '一樣不漏', '把一張採買清單買齊', '{"target":1}'),
+  ('reservation', '準時赴約', '完成一次預約', '{"target":1}'),
+  ('late-is-fine', '晚一點也沒關係', '延期過的任務，後來完成了', '{"target":1}'),
+  ('together', '一起的時光', '和別人赴了 3 次約', '{"target":3}'),
+  ('first-build', '小鎮動工', '蓋好第一棟新建築', '{"target":1}'),
+  ('all-build', '完整的小鎮', '六棟建築都蓋好了', '{"target":6}'),
+  ('level-5', '小鎮長大了', '升到 Lv.5', '{"target":5}'),
+  ('level-10', '熱鬧的廣場', '升到 Lv.10', '{"target":10}'),
+  ('first-decor', '佈置的開始', '在小鎮擺上第一件東西', '{"target":1}'),
+  ('all-decor', '每個角落', '12 個位置都擺滿了', '{"target":12}'),
+  ('first-harvest', '開花了', '第一次收成花朵', '{"target":1}'),
+  ('harvest-10', '綠手指', '收成 10 次', '{"target":10}'),
+  ('cat', '貓選的家', '三花貓住進小鎮', '{"target":1}'),
+  ('letters-7', '郵差的朋友', '看過 7 封信', '{"target":7}'),
+  ('weekly-1', '寫下來的一週', '寫了第一篇每週回顧', '{"target":1}'),
+  ('weekly-8', '日子的書', '寫了 8 篇每週回顧', '{"target":8}')
+on conflict (id) do update set name = excluded.name, description = excluded.description, rule = excluded.rule;
+
 create schema if not exists private;
 create table if not exists private.difficulty_rewards (difficulty text primary key, exp integer not null, coins integer not null, items jsonb not null);
 insert into private.difficulty_rewards (difficulty, exp, coins, items) values

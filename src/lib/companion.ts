@@ -38,6 +38,7 @@ export function companionLines(page: CompanionPage, data: AppData, today: string
 
   if (page === "today") {
     if (hour < 5) now.push("這麼晚了，先睡吧。事情明天還在。");
+    if (!data.letters.some((l) => l.letterDate === today)) now.push("郵差剛走，今天的信在下面。");
     if (event) now.push(event.time && event.time > time && event.start === today ? `今天 ${event.time} 有「${event.title}」，記得留一點時間出門。` : `今天有「${event.title}」，玩得開心。`);
     if (open.length) now.push(open.length === 1 ? `今天剩「${open[0].title}」一件，做完就輕鬆了。` : `今天有 ${open.length} 件事，先從「${open[0].title}」開始？`);
     else if (done.length) now.push(`今天的 ${done.length} 件事都做完了，辛苦了。`);
@@ -68,6 +69,8 @@ export function companionLines(page: CompanionPage, data: AppData, today: string
   if (page === "review") {
     const s = reviewStats(data, today);
     now.push(s.week ? `這週完成了 ${s.week} 件事，我都有看到。` : "這週還沒有紀錄，休息也很重要。");
+    const left = data.achievements.length;
+    if (left) now.push(`已經收集了 ${left} 個徽章，每一個我都記得。`);
     if (s.postponed.finished) now.push(`有 ${s.postponed.finished} 件延期的事，後來都做完了。`);
   }
   if (page === "people" && data.people.length) {

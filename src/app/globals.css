@@ -88,3 +88,11 @@ input, select, textarea { font-size: 16px; min-width: 0; }
 .speech-left::after { left: -7.5px; bottom: 16px; transform: rotate(45deg); }
 .speech-right::after { right: -7.5px; top: 26px; transform: rotate(225deg); }
 .speech-down::after { left: calc(50% - 6px); bottom: -7.5px; transform: rotate(-45deg); }
+
+/* 信紙：橫線跟著行高走 */
+.letter {
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(transparent 0 29px, rgb(168 185 155 / 0.35) 29px 30px);
+  background-position: 0 17px;
+  box-shadow: 0 1px 0 #e4dcc9, 0 8px 18px -12px rgb(110 90 60 / 0.5);
+}

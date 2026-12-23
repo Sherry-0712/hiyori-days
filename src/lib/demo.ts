@@ -13,7 +13,7 @@ export function emptyData(timezone: string): AppData {
     stats: { level: 1, exp: 0, totalExp: 0, coins: 0 },
     inventory: {},
     buildings: [{ id: newId(), buildingTypeId: house.id, x: house.x, y: house.y, builtAt: now }],
-    decorations: [], plants: [], transactions: [],
+    decorations: [], plants: [], transactions: [], letters: [], weeklyReviews: [], achievements: [],
   };
 }
 

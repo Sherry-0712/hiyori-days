@@ -7,6 +7,7 @@ import { useData, useNow } from "@/lib/hooks";
 import { newId } from "@/lib/id";
 import { buildBuilding, buyItem, harvestPlant, plantSeed, takeBack } from "@/lib/store/actions";
 import { useFeedback } from "../layout/feedback";
+import { useMailbox } from "../layout/mailbox";
 import { Art } from "../ui/art";
 import { Button, Sheet } from "../ui/kit";
 
@@ -73,11 +74,12 @@ function BuildingSheet({ id, onClose, setPanel }: { id: string | null; onClose: 
 function DecorationSheet({ id, onClose }: { id: string | null; onClose: () => void }) {
   const { decorations } = useData();
   const { attempt, toast } = useFeedback();
+  const { openToday } = useMailbox();
   const d = decorations.find((x) => x.id === id);
   const t = d && itemType(d.itemTypeId);
   if (!d || !t) return null;
   return (
-    <Sheet open onClose={onClose} title={t.name} footer={<Button variant="outline" className="flex-1" onClick={() => attempt(() => { takeBack(d.id); onClose(); toast(`${t.name}收回背包了`); })}>收回背包</Button>}>
+    <Sheet open onClose={onClose} title={t.name} footer={<>{t.id === "mailbox" && <Button className="flex-1" onClick={() => { onClose(); openToday(); }}>看今天的信</Button>}<Button variant="outline" className="flex-1" onClick={() => attempt(() => { takeBack(d.id); onClose(); toast(`${t.name}收回背包了`); })}>收回背包</Button></>}>
       <Art id={t.art} alt={t.name} className="mx-auto h-40" /><p className="mt-2 text-center text-ink-soft">{t.description}</p>
     </Sheet>
   );

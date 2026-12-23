@@ -34,6 +34,9 @@ export function isAppData(v: unknown): v is AppData {
       .every((k) => Array.isArray(d[k]));
 }
 
+/** 補上舊版資料沒有的欄位，更新 App 後原本的紀錄照常能用。 */
+export const normalize = (d: AppData): AppData => ({ ...d, letters: d.letters ?? [], weeklyReviews: d.weeklyReviews ?? [], achievements: d.achievements ?? [] });
+
 class Store {
   private state = INITIAL;
   private listeners = new Set<() => void>();
@@ -79,13 +82,14 @@ class Store {
     try {
       const data: unknown = JSON.parse(raw);
       if (!isAppData(data)) throw new Error();
-      this.set({ status: "ready", data, error: null });
+      this.set({ status: "ready", data: normalize(data), error: null });
     } catch {
       this.set({ status: "error", error: "存在這台裝置的資料讀不出來。原始資料還留著，你可以先下載備份，再重新開始。" });
     }
   }
   rawBackup = () => localStorage.getItem(DEMO_KEY) ?? "";
-  resetDemo(data: AppData = demoData(deviceTimezone())) {
+  resetDemo(input: AppData = demoData(deviceTimezone())) {
+    const data = normalize(input);
     localStorage.setItem(DEMO_KEY, JSON.stringify(data));
     this.set({ status: "ready", data, error: null });
   }
@@ -111,7 +115,7 @@ class Store {
       let failed: State["failed"] = [];
       try {
         const cached: unknown = JSON.parse(localStorage.getItem(this.cacheKey()) ?? "null");
-        if (isAppData(cached)) data = cached;
+        if (isAppData(cached)) data = normalize(cached);
         const q = JSON.parse(localStorage.getItem(this.queueKey()) ?? "{}") as { queue?: Op[]; failed?: State["failed"] };
         this.queue = q.queue ?? [];
         failed = q.failed ?? [];
@@ -186,7 +190,7 @@ class Store {
     if (this.state.mode === "demo") {
       // 以儲存空間的最新內容為準，兩個分頁同時操作也不會重複領獎
       const latest: unknown = JSON.parse(localStorage.getItem(DEMO_KEY) ?? "null");
-      if (isAppData(latest)) current = latest;
+      if (isAppData(latest)) current = normalize(latest);
     }
     const result = change(current);
     const json = JSON.stringify(result.data);

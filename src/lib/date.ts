@@ -36,6 +36,8 @@ export function addMonths(d: string, n: number): string {
 }
 
 export const startOfWeek = (d: string) => addDays(d, -weekday(d));
+/** 回顧用的一週：週一到週日，週日晚上剛好回看整週。 */
+export const reviewWeek = (d: string) => addDays(d, -((weekday(d) + 6) % 7));
 export const startOfMonth = (d: string) => d.slice(0, 8) + "01";
 
 /** 固定 6 週的月曆格，週日開頭。 */

@@ -4,12 +4,14 @@ import Link from "next/link";
 import { AgendaList, EventRow, TaskRow } from "@/components/agenda-row";
 import { useEntry } from "@/components/entry/entry-provider";
 import { newTask } from "@/components/entry/model";
+import { LetterCard } from "@/components/layout/mailbox";
+import { Art } from "@/components/ui/art";
 import { useFeedback } from "@/components/layout/feedback";
 import { TownScene } from "@/components/town/scene";
 import { Button, Chip, Empty } from "@/components/ui/kit";
 import { agenda, onDay } from "@/lib/agenda";
 import { expToNext } from "@/lib/catalog";
-import { addDays, weekdayLabel } from "@/lib/date";
+import { addDays, reviewWeek, weekday, weekdayLabel } from "@/lib/date";
 import { useData, useToday } from "@/lib/hooks";
 import { saveTask } from "@/lib/store/actions";
 import type { Task } from "@/lib/types";
@@ -30,6 +32,7 @@ export default function TodayPage() {
   const upcoming = agenda(data, addDays(today, 1), addDays(today, 100)).filter((i) => i.start > today && (i.source === "event" || i.kind === "reservation") && !i.projected).slice(0, 5);
   const { level, exp } = data.stats;
   const [, m, d] = today.split("-").map(Number);
+  const weeklyDue = weekday(today) === 0 && time >= "17:00" && !data.weeklyReviews.some((w) => w.weekStart === reviewWeek(today) && w.note.trim());
   const quick = (title: string) => attempt(() => { saveTask({ ...newTask("todo", today).task, title, difficulty: "normal", category: title === "繳費" ? "財務" : "家務" } satisfies Task); toast(`今天要${title}`); });
 
   return (
@@ -43,6 +46,7 @@ export default function TodayPage() {
           <ProgressGarden total={tasks.length} done={done} events={events.length} />
         </div>
         <div className="mt-2"><CompanionGreeting /></div>
+        <div className="mt-3 grid gap-3 sm:max-w-md"><LetterCard />{weeklyDue && <Link href="/review?tab=week" className="page flex min-h-14 items-center gap-3 px-4 py-2.5"><Art id="character-hero-book" className="h-12 w-9" /><span><span className="block font-medium">這週過得怎麼樣？</span><span className="block text-sm text-ink-soft">寫一句想記住的事</span></span></Link>}</div>
       </section>
 
       <div className="min-w-0 space-y-6">
