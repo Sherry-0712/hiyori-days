@@ -96,31 +96,31 @@
       "path": "/assets/town/town-garden.png",
       "transparent": false,
       "placeholder": "town-main-day",
-      "inUse": false
+      "inUse": true
     },
     {
       "id": "town-path",
       "name": "小鎮道路",
       "category": "場景",
-      "usage": "預留：之後的地圖擴充",
+      "usage": "回顧頁橫幅",
       "prompt": "根據以下描述生成一張遊戲場景插圖圖片\n\n風格：日系繪本手繪水彩風，柔和低飽和色彩，以奶油色與鼠尾草綠為主，搭配少量奶油黃與珊瑚粉；細鉛筆線條、看得到水彩紙紋理與自然暈染，光線從左上方照下來，溫暖安靜、可愛但不幼稚；畫風、線條粗細與上色方式請和附上的參考圖一致\n\n畫面關鍵字描述：一段彎彎的奶油色泥土小路，兩旁是青草和野花，遠處有樹林\n\n尺寸：3:2 橫式（1200×800 以上更好）\n\n圖片不要有任何文字",
       "size": "3:2 橫式（1200×800 以上更好）",
       "path": "/assets/town/town-path.png",
       "transparent": false,
       "placeholder": "town-main-day",
-      "inUse": false
+      "inUse": true
     },
     {
       "id": "town-plaza",
       "name": "小鎮廣場",
       "category": "場景",
-      "usage": "預留：之後的居民互動場景",
+      "usage": "廣場蓋好後的場景",
       "prompt": "根據以下描述生成一張遊戲場景插圖圖片\n\n風格：日系繪本手繪水彩風，柔和低飽和色彩，以奶油色與鼠尾草綠為主，搭配少量奶油黃與珊瑚粉；細鉛筆線條、看得到水彩紙紋理與自然暈染，光線從左上方照下來，溫暖安靜、可愛但不幼稚；畫風、線條粗細與上色方式請和附上的參考圖一致\n\n畫面關鍵字描述：石板鋪成的小廣場，中間有圓形噴泉，周圍有長椅、花盆和掛著的小旗子，沒有人物\n\n尺寸：3:2 橫式（1200×800 以上更好）\n\n圖片不要有任何文字",
       "size": "3:2 橫式（1200×800 以上更好）",
       "path": "/assets/town/town-plaza.png",
       "transparent": false,
       "placeholder": "town-main-day",
-      "inUse": false
+      "inUse": true
     },
     {
       "id": "house-starter",
@@ -198,13 +198,13 @@
       "id": "building-flower-shop",
       "name": "花店",
       "category": "建築",
-      "usage": "預留：Phase 3 建築",
+      "usage": "Lv.12 建築",
       "prompt": "根據以下描述生成一張遊戲建築素材圖片\n\n風格：日系繪本手繪水彩風，柔和低飽和色彩，以奶油色與鼠尾草綠為主，搭配少量奶油黃與珊瑚粉；細鉛筆線條、看得到水彩紙紋理與自然暈染，光線從左上方照下來，溫暖安靜、可愛但不幼稚；畫風、線條粗細與上色方式請和附上的參考圖一致\n\n畫面關鍵字描述：從斜上方看的四分之三視角，山牆正面朝左、長邊往右後方退，奶油色牆面配淺棕色木構架、石砌牆腳，淡粉色屋頂的小花店，門口擺滿一桶一桶的鮮花，木頭層架，招牌空白沒有字，腳下有一圈淡淡暈開的草地，單一物件置中、完整不裁切、四周留白，純白色背景（方便去背），不要地面陰影以外的其他東西\n\n尺寸：1:1 正方形（1024×1024 以上）\n\n圖片不要有任何文字",
       "size": "1:1 正方形（1024×1024 以上）",
       "path": "/assets/buildings/building-flower-shop.png",
       "transparent": true,
       "placeholder": "",
-      "inUse": false
+      "inUse": true
     },
     {
       "id": "item-wood",
@@ -378,7 +378,7 @@
       "id": "character-rabbit",
       "name": "兔子",
       "category": "角色",
-      "usage": "預留：Phase 3 的小鎮居民",
+      "usage": "商店收藏品",
       "prompt": "根據以下描述生成一張遊戲角色素材圖片\n\n風格：日系繪本手繪水彩風，柔和低飽和色彩，以奶油色與鼠尾草綠為主，搭配少量奶油黃與珊瑚粉；細鉛筆線條、看得到水彩紙紋理與自然暈染，光線從左上方照下來，溫暖安靜、可愛但不幼稚；畫風、線條粗細與上色方式請和附上的參考圖一致\n\n畫面關鍵字描述：站著的奶茶色小兔子，圍著鼠尾草綠圍巾，溫和的表情，單一物件置中、完整不裁切、四周留白，純白色背景（方便去背），不要地面陰影以外的其他東西\n\n尺寸：1:1 正方形（1024×1024 以上）\n\n圖片不要有任何文字",
       "size": "1:1 正方形（1024×1024 以上）",
       "path": "/assets/characters/character-rabbit.png",
@@ -402,7 +402,7 @@
       "id": "character-villager",
       "name": "小鎮居民",
       "category": "角色",
-      "usage": "預留：Phase 3 居民互動",
+      "usage": "雜貨店老闆娘、商店",
       "prompt": "根據以下描述生成一張遊戲角色素材圖片\n\n風格：日系繪本手繪水彩風，柔和低飽和色彩，以奶油色與鼠尾草綠為主，搭配少量奶油黃與珊瑚粉；細鉛筆線條、看得到水彩紙紋理與自然暈染，光線從左上方照下來，溫暖安靜、可愛但不幼稚；畫風、線條粗細與上色方式請和附上的參考圖一致\n\n畫面關鍵字描述：親切的雜貨店老闆娘，灰棕色低髮髻，奶油色圍裙搭珊瑚粉上衣，提著一籃花，全身立繪，單一物件置中、完整不裁切、四周留白，純白色背景（方便去背），不要地面陰影以外的其他東西\n\n尺寸：1:1 正方形（1024×1024 以上）\n\n圖片不要有任何文字",
       "size": "1:1 正方形（1024×1024 以上）",
       "path": "/assets/characters/character-villager.png",
@@ -414,13 +414,13 @@
       "id": "character-animals",
       "name": "小動物",
       "category": "角色",
-      "usage": "預留：Phase 3 季節裝飾",
+      "usage": "商店收藏品",
       "prompt": "根據以下描述生成一張遊戲角色素材圖片\n\n風格：日系繪本手繪水彩風，柔和低飽和色彩，以奶油色與鼠尾草綠為主，搭配少量奶油黃與珊瑚粉；細鉛筆線條、看得到水彩紙紋理與自然暈染，光線從左上方照下來，溫暖安靜、可愛但不幼稚；畫風、線條粗細與上色方式請和附上的參考圖一致\n\n畫面關鍵字描述：一隻圓胖的小鳥和一隻抱著橡果的松鼠並排站著，單一物件置中、完整不裁切、四周留白，純白色背景（方便去背），不要地面陰影以外的其他東西\n\n尺寸：1:1 正方形（1024×1024 以上）\n\n圖片不要有任何文字",
       "size": "1:1 正方形（1024×1024 以上）",
       "path": "/assets/characters/character-animals.png",
       "transparent": true,
-      "placeholder": "",
-      "inUse": false
+      "placeholder": "character-animals",
+      "inUse": true
     },
     {
       "id": "ui-task-complete",
@@ -504,7 +504,7 @@
       "path": "/assets/ui/app-icon.png",
       "transparent": false,
       "placeholder": "",
-      "inUse": false
+      "inUse": true
     },
     {
       "id": "character-hero",

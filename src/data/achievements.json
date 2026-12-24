@@ -8,7 +8,7 @@
   { "id": "late-is-fine", "name": "晚一點也沒關係", "description": "延期過的任務，後來完成了", "art": "furniture-bench", "target": 1 },
   { "id": "together", "name": "一起的時光", "description": "和別人赴了 3 次約", "art": "furniture-garden-table", "target": 3 },
   { "id": "first-build", "name": "小鎮動工", "description": "蓋好第一棟新建築", "art": "building-store", "target": 1 },
-  { "id": "all-build", "name": "完整的小鎮", "description": "六棟建築都蓋好了", "art": "building-library", "target": 6 },
+  { "id": "all-build", "name": "完整的小鎮", "description": "七棟建築都蓋好了", "art": "building-flower-shop", "target": 7 },
   { "id": "level-5", "name": "小鎮長大了", "description": "升到 Lv.5", "art": "building-cafe", "target": 5 },
   { "id": "level-10", "name": "熱鬧的廣場", "description": "升到 Lv.10", "art": "building-plaza", "target": 10 },
   { "id": "first-decor", "name": "佈置的開始", "description": "在小鎮擺上第一件東西", "art": "decor-flower-patch", "target": 1 },
@@ -16,6 +16,7 @@
   { "id": "first-harvest", "name": "開花了", "description": "第一次收成花朵", "art": "item-flower", "target": 1 },
   { "id": "harvest-10", "name": "綠手指", "description": "收成 10 次", "art": "building-garden", "target": 10 },
   { "id": "cat", "name": "貓選的家", "description": "三花貓住進小鎮", "art": "character-cat", "target": 1 },
+  { "id": "favors", "name": "好鄰居", "description": "幫居民 5 次小忙", "art": "character-villager", "target": 5 },
   { "id": "letters-7", "name": "郵差的朋友", "description": "看過 7 封信", "art": "ui-letter", "target": 7 },
   { "id": "weekly-1", "name": "寫下來的一週", "description": "寫了第一篇每週回顧", "art": "character-hero-write", "target": 1 },
   { "id": "weekly-8", "name": "日子的書", "description": "寫了 8 篇每週回顧", "art": "character-hero-book", "target": 8 }

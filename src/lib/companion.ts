@@ -3,6 +3,7 @@ import { agenda, onDay } from "./agenda";
 import { BUILDINGS, expToNext } from "./catalog";
 import { addDays, relativeDay } from "./date";
 import { canAfford } from "./game";
+import { activeFavor } from "./residents";
 import { reviewStats } from "./stats";
 import type { AppData } from "./types";
 
@@ -57,6 +58,8 @@ export function companionLines(page: CompanionPage, data: AppData, today: string
   if (page === "town") {
     const ready = BUILDINGS.find((b) => level >= b.level && !data.buildings.some((x) => x.buildingTypeId === b.id));
     if (ready) now.push(canAfford(data, ready.cost) ? `${ready.name}的材料都齊了，要現在蓋嗎？` : `${ready.name}可以蓋了，還差一點材料。`);
+    const favor = activeFavor(data, today);
+    if (favor) now.push(`${favor.resident.name}好像有事想問你，有空再去就好。`);
     if (data.plants.some((p) => !p.harvestedAt && Date.parse(p.matureAt) <= Date.now())) now.push("花圃的花開了，去看看吧。");
     if (!data.decorations.length) now.push(coins >= 5 ? "商店的野花叢 5 金幣就有，擺一叢看看？" : "做完一件小事，就買得起第一叢野花了。");
     now.push(`再 ${expToNext(level) - exp} EXP 就升到 Lv.${level + 1}。`);

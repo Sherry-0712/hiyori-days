@@ -1,5 +1,5 @@
 /* 日和町 Service Worker：頁面優先用網路、斷線改用快取；靜態資源優先用快取。使用者資料不經過這裡。 */
-const VERSION = "v2";
+const VERSION = "v4";
 const PAGES = `hiyori-pages-${VERSION}`;
 const STATIC = `hiyori-static-${VERSION}`;
 const ROUTES = ["/", "/town", "/tasks", "/calendar", "/inventory", "/review", "/people", "/settings", "/offline"];

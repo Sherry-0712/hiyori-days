@@ -32,10 +32,15 @@ export function useToday(): { today: string; time: string } {
   return { today: p.date, time: p.time };
 }
 
-/** 存在瀏覽器裡的小設定（讀不到就用預設值）。 */
+const sub = (fn: () => void) => { addEventListener("storage", fn); addEventListener("hiyori-flag", fn); return () => { removeEventListener("storage", fn); removeEventListener("hiyori-flag", fn); }; };
+
+/** 存在瀏覽器裡的小設定（讀不到就當作沒有）。 */
+export function useLocalText(key: string): [string | null, (v: string | null) => void] {
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const value = useSyncExternalStore(sub, read, () => null);
+  return [value, (v) => { try { if (v === null) localStorage.removeItem(key); else localStorage.setItem(key, v); } catch { /* 只影響這次瀏覽 */ } dispatchEvent(new Event("hiyori-flag")); }];
+}
 export function useLocalFlag(key: string): [boolean, (v: boolean) => void] {
-  const sub = (fn: () => void) => { addEventListener("storage", fn); addEventListener("hiyori-flag", fn); return () => { removeEventListener("storage", fn); removeEventListener("hiyori-flag", fn); }; };
-  const read = () => { try { return localStorage.getItem(key) === "1"; } catch { return false; } };
-  const value = useSyncExternalStore(sub, read, () => false);
-  return [value, (v) => { try { localStorage.setItem(key, v ? "1" : "0"); } catch { /* 只影響這次瀏覽 */ } dispatchEvent(new Event("hiyori-flag")); }];
+  const [v, set] = useLocalText(key);
+  return [v === "1", (on) => set(on ? "1" : "0")];
 }

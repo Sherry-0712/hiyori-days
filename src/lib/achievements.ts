@@ -20,6 +20,7 @@ export function achievementCounts(data: AppData, now: Date): Record<string, numb
     reservation: done.filter((t) => t.kind === "reservation").length,
     "late-is-fine": done.filter((t) => t.postponeCount > 0).length,
     together: data.events.filter((e) => e.personIds.length > 0 && e.endDate < today).length,
+    favors: data.transactions.filter((t) => t.kind === "favor").length,
     "first-build": built - 1, "all-build": built,
     "level-5": data.stats.level, "level-10": data.stats.level,
     "first-decor": data.decorations.length, "all-decor": data.decorations.length,

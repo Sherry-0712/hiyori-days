@@ -1,7 +1,7 @@
 /** 小鎮郵差的每日信件：用你自己的行程和紀錄寫成，不需要 AI 或網路。 */
 import { type AgendaItem, agenda, onDay } from "./agenda";
 import { BUILDINGS } from "./catalog";
-import { addDays, diffDays, formatDate, weekday, weekdayLabel, zonedParts } from "./date";
+import { addDays, diffDays, weekday, weekdayLabel, zonedParts } from "./date";
 import { canAfford } from "./game";
 import type { AppData } from "./types";
 

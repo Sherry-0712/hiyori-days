@@ -4,6 +4,7 @@ import { Flower2, Store } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useFeedback } from "@/components/layout/feedback";
+import { ResidentList } from "@/components/town/residents";
 import { TownScene } from "@/components/town/scene";
 import { type Panel, TownSheets } from "@/components/town/sheets";
 import { Art } from "@/components/ui/art";
@@ -33,7 +34,7 @@ function Town() {
     <div className="grid gap-5 lg:grid-cols-[minmax(0,560px)_1fr]">
       <h1 className="sr-only">小鎮</h1>
       <div className="-mx-4 md:mx-0">
-        <div className="relative overflow-hidden md:rounded-[26px_18px_28px_20px] md:shadow-page">
+        <div className="relative isolate overflow-hidden md:rounded-[26px_18px_28px_20px] md:shadow-page">
           <TownScene onBuilding={(id) => setPanel({ type: "building", id })} onDecoration={(id) => setPanel({ type: "decoration", id })} placing={placing?.id} onSlot={(s) => placing && attempt(() => { placeItem(placing.id, s); stop(); toast(`${placing.name}擺好了`); })} />
           <div className="absolute inset-x-3 top-3 z-[210] flex items-center gap-3 rounded-2xl bg-card/92 px-3 py-2 shadow">
             <span className="font-story text-xl font-bold">Lv.{level}</span>
@@ -44,13 +45,14 @@ function Town() {
           {placing && <div className="absolute inset-x-3 bottom-3 z-[210] flex items-center gap-3 rounded-2xl bg-card px-3 py-2 shadow"><Art id={placing.art} className="size-11" /><p className="flex-1 text-sm">點一個位置，把{placing.name}放下來</p><Button variant="outline" onClick={stop}>取消</Button></div>}
         </div>
       </div>
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <div className="grid grid-cols-2 gap-3"><Button onClick={() => setPanel({ type: "shop" })}><Store size={19} />商店</Button><Button variant="soft" onClick={() => setPanel({ type: "farm" })}><Flower2 size={19} />花圃</Button></div>
         <section className="page px-4 py-3">
           <div className="flex items-baseline justify-between"><h2 className="text-lg">小鎮成長</h2><span className="font-story text-2xl font-bold tabular-nums">{growth}%</span></div>
           <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-butter transition-[width] duration-500" style={{ width: `${growth}%` }} /></div>
           <p className="mt-2 text-sm text-ink-soft">{data.buildings.length} 棟建築，{data.decorations.length} 件擺飾，今天完成了 {reviewStats(data, today).today} 件事</p>
         </section>
+        <ResidentList onOpen={(id) => setPanel({ type: "resident", id })} />
         <section>
           <h2 className="mb-2 text-lg">建築</h2>
           <ul className="page divide-y divide-line overflow-hidden">{BUILDINGS.map((b) => {

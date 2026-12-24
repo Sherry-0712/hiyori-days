@@ -18,9 +18,9 @@ a("town-main-night", "小鎮主場景（夜晚）", T, "晚上的基準圖，四
 a("town-main-spring", "小鎮主場景（春季）", T, "3–5 月白天的背景", "遊戲場景背景", LAY + "，構圖和附上的白天場景圖完全相同，換成春天：幾棵樹開滿淡粉色櫻花，草地上有落花", SC, "town", False)
 for sid, sn, mon, kw in [("summer", "夏季", "6–8", "幾處長著向日葵，草地更翠綠"), ("autumn", "秋季", "9–11", "樹葉轉成橘紅與金黃，草地上有落葉"), ("winter", "冬季", "12–2", "草地與樹上覆著薄薄的雪，池塘帶一點冰藍")]:
     a(f"town-main-{sid}", f"小鎮主場景（{sn}）", T, f"{mon} 月白天的背景", "遊戲場景背景", LAY + "，構圖和附上的白天場景圖完全相同，換成" + sn + "：" + kw, SC, "town", False, "town-main-day")
-a("town-garden", "小鎮花園", T, "花圃頁的橫幅", "遊戲場景插圖", "小花園近景，翻好土的木框花圃排成一列，旁邊有澆水壺和小鏟子，矮圍欄外是草地和遠山", UI, "town", False, "town-main-day", False)
-a("town-path", "小鎮道路", T, "預留：之後的地圖擴充", "遊戲場景插圖", "一段彎彎的奶油色泥土小路，兩旁是青草和野花，遠處有樹林", UI, "town", False, "town-main-day", False)
-a("town-plaza", "小鎮廣場", T, "預留：之後的居民互動場景", "遊戲場景插圖", "石板鋪成的小廣場，中間有圓形噴泉，周圍有長椅、花盆和掛著的小旗子，沒有人物", UI, "town", False, "town-main-day", False)
+a("town-garden", "小鎮花園", T, "花圃頁的橫幅", "遊戲場景插圖", "小花園近景，翻好土的木框花圃排成一列，旁邊有澆水壺和小鏟子，矮圍欄外是草地和遠山", UI, "town", False, "town-main-day", True)
+a("town-path", "小鎮道路", T, "回顧頁橫幅", "遊戲場景插圖", "一段彎彎的奶油色泥土小路，兩旁是青草和野花，遠處有樹林", UI, "town", False, "town-main-day", True)
+a("town-plaza", "小鎮廣場", T, "廣場蓋好後的場景", "遊戲場景插圖", "石板鋪成的小廣場，中間有圓形噴泉，周圍有長椅、花盆和掛著的小旗子，沒有人物", UI, "town", False, "town-main-day", True)
 B = "建築"
 for id, n, use, kw in [
  ("house-starter", "初始小屋", "Lv.1 建築", "珊瑚紅瓦屋頂的奶油色小木屋，鼠尾草綠木門，兩扇窗戶掛著花台，石頭煙囪冒著淡淡的煙，門邊有小花盆和矮灌木"),
@@ -29,8 +29,8 @@ for id, n, use, kw in [
  ("building-cafe", "咖啡廳", "Lv.5 建築", "淺棕色屋頂、淡粉米色牆的咖啡廳，綠白條紋遮陽棚，大窗戶，戶外有兩張小圓桌和木椅，門口有盆栽"),
  ("building-library", "圖書館", "Lv.7 建築", "灰藍色屋頂的兩層高圖書館，奶油色牆面，三扇細長的窗戶，山牆上有圓形時鐘（鐘面沒有數字），周圍有矮灌木"),
  ("building-plaza", "廣場噴泉", "Lv.10 建築", "圓形石板小廣場，中央是兩層石造噴泉，兩旁有花盆"),
- ("building-flower-shop", "花店", "預留：Phase 3 建築", "淡粉色屋頂的小花店，門口擺滿一桶一桶的鮮花，木頭層架，招牌空白沒有字")]:
-    a(id, n, B, use, "遊戲建築素材", VIEW + (kw if id in ("house-starter", "building-plaza") else "奶油色牆面配淺棕色木構架、石砌牆腳，" + kw + "，腳下有一圈淡淡暈開的草地"), SQ, "buildings", True, id if id != "building-flower-shop" else "", id != "building-flower-shop")
+ ("building-flower-shop", "花店", "Lv.12 建築", "淡粉色屋頂的小花店，門口擺滿一桶一桶的鮮花，木頭層架，招牌空白沒有字")]:
+    a(id, n, B, use, "遊戲建築素材", VIEW + (kw if id in ("house-starter", "building-plaza") else "奶油色牆面配淺棕色木構架、石砌牆腳，" + kw + "，腳下有一圈淡淡暈開的草地"), SQ, "buildings", True, id if id != "building-flower-shop" else "", True)
 D = "道具"
 for id, n, use, kw in [
  ("item-wood", "木材", "背包、獎勵、建造材料", "三根疊在一起的短原木，切面看得到年輪，上面有一片小綠葉"),
@@ -50,10 +50,10 @@ for id, n, use, kw in [
 R = "角色"
 for id, n, use, kw, u in [
  ("character-cat", "三花貓", "商店收藏品、完成插畫", "圓滾滾坐著的三花貓，白底帶珊瑚橘與咖啡色斑塊，瞇著眼睛微笑，臉頰粉粉的", True),
- ("character-rabbit", "兔子", "預留：Phase 3 的小鎮居民", "站著的奶茶色小兔子，圍著鼠尾草綠圍巾，溫和的表情", False),
+ ("character-rabbit", "兔子", "商店收藏品", "站著的奶茶色小兔子，圍著鼠尾草綠圍巾，溫和的表情", False),
  ("character-postman", "小鎮郵差", "每日信件", "二頭身比例的 Q 版年輕郵差，短棕髮，深棕色圓眼睛，臉頰淡淡粉紅，戴鼠尾草綠郵差帽，鼠尾草綠制服，珊瑚粉色領巾，斜背棕色皮革郵差包，手上拿著一封奶油色的信，溫柔微笑，正面站立，全身入鏡", True),
- ("character-villager", "小鎮居民", "預留：Phase 3 居民互動", "親切的雜貨店老闆娘，灰棕色低髮髻，奶油色圍裙搭珊瑚粉上衣，提著一籃花，全身立繪", False),
- ("character-animals", "小動物", "預留：Phase 3 季節裝飾", "一隻圓胖的小鳥和一隻抱著橡果的松鼠並排站著", False)]:
+ ("character-villager", "小鎮居民", "雜貨店老闆娘、商店", "親切的雜貨店老闆娘，灰棕色低髮髻，奶油色圍裙搭珊瑚粉上衣，提著一籃花，全身立繪", False),
+ ("character-animals", "小動物", "商店收藏品", "一隻圓胖的小鳥和一隻抱著橡果的松鼠並排站著", True)]:
     a(id, n, R, use, "遊戲角色立繪" if id == "character-postman" else "遊戲角色素材", kw, "9:16 直式（768×1376 可以，1080×1920 以上更好）" if id == "character-postman" else SQ, "characters", True, id if u else "", u, person=id == "character-postman")
 U = "UI 插畫"
 for id, n, use, kw in [
@@ -64,7 +64,7 @@ for id, n, use, kw in [
  ("ui-letter", "每日信件", "首頁信件、提醒清單", "一封奶油色信封，用珊瑚粉色花朵封蠟封口"),
  ("ui-town-unlock", "小鎮解鎖", "建築蓋好時", "爬滿花的拱門，主角站在拱門下張開雙手歡迎")]:
     a(id, n, U, use, "網站插圖", kw + "，插圖邊緣自然暈開到純白背景", UI if id != "ui-letter" else SQ, "ui")
-a("app-icon", "App 圖示", U, "手機主畫面圖示（換圖後需重新產生 public/icons）", "App 圖示", "紅瓦奶油色小屋坐落在鼠尾草綠的小山坡上，淡藍綠天空與奶油黃的太陽，主體置中、邊緣留空間，滿版不要圓角", SQ, "ui", False, "", False)
+a("app-icon", "App 圖示", U, "手機主畫面圖示（換圖後需重新產生 public/icons）", "App 圖示", "紅瓦奶油色小屋坐落在鼠尾草綠的小山坡上，淡藍綠天空與奶油黃的太陽，主體置中、邊緣留空間，滿版不要圓角", SQ, "ui", False, "", True)
 HERO = "二頭身比例的 Q 版少女，栗色及肩微捲短髮，深棕色圓眼睛，臉頰淡淡粉紅，戴著別了一朵小雛菊的草編帽，奶油色圓領上衣，鼠尾草綠吊帶裙，珊瑚粉色領巾，深棕色短靴"
 HS = "9:16 直式（768×1376 可以，1080×1920 以上更好）"
 for id, n, use, act in [

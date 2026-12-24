@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useFeedback } from "@/components/layout/feedback";
 import { Button, Field, PageTitle, Toggle } from "@/components/ui/kit";
+import { useBackup } from "@/lib/backup";
 import { formatDate } from "@/lib/date";
 import { useData, useLocalFlag, useStore, useToday } from "@/lib/hooks";
 import { importData, saveProfile } from "@/lib/store/actions";
@@ -21,24 +22,10 @@ export default function SettingsPage() {
   const [name, setName] = useState(profile.displayName);
   const [hero, setHero] = useState(profile.companionName ?? "");
   const [dev, setDev] = useLocalFlag("hiyori:dev");
-  const [backup, setBackup] = useState<string | null>(() => { try { return localStorage.getItem("hiyori:last-backup"); } catch { return null; } });
+  const { last: backup, save } = useBackup(s.data!, today);
 
   async function exportData() {
-    const name = `hiyori-backup-${today}.json`;
-    const file = new File([JSON.stringify(s.data, null, 2)], name, { type: "application/json" });
-    // iPhone 加到主畫面後不一定能直接下載，改用分享選單存到「檔案」
-    if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); }
-      catch (e) { if ((e as Error).name !== "AbortError") toast("沒有匯出成功，請再試一次", { error: true }); return; }
-    } else {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(file);
-      a.download = name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-    }
-    try { localStorage.setItem("hiyori:last-backup", today); } catch { /* 只影響提示文字 */ }
-    setBackup(today);
+    try { if (await save()) toast("備份好了，記得收好那個檔案"); } catch (e) { toast((e as Error).message, { error: true }); }
   }
   async function importFile(f: File) {
     let data: unknown;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AgendaList, EventRow, TaskRow } from "@/components/agenda-row";
 import { useEntry } from "@/components/entry/entry-provider";
 import { newTask } from "@/components/entry/model";
+import { BackupCard } from "@/components/layout/backup-card";
 import { LetterCard } from "@/components/layout/mailbox";
 import { Art } from "@/components/ui/art";
 import { useFeedback } from "@/components/layout/feedback";
@@ -46,7 +47,7 @@ export default function TodayPage() {
           <ProgressGarden total={tasks.length} done={done} events={events.length} />
         </div>
         <div className="mt-2"><CompanionGreeting /></div>
-        <div className="mt-3 grid gap-3 sm:max-w-md"><LetterCard />{weeklyDue && <Link href="/review?tab=week" className="page flex min-h-14 items-center gap-3 px-4 py-2.5"><Art id="character-hero-book" className="h-12 w-9" /><span><span className="block font-medium">這週過得怎麼樣？</span><span className="block text-sm text-ink-soft">寫一句想記住的事</span></span></Link>}</div>
+        <div className="mt-3 grid gap-3 sm:max-w-md"><BackupCard /><LetterCard />{weeklyDue && <Link href="/review?tab=week" className="page flex min-h-14 items-center gap-3 px-4 py-2.5"><Art id="character-hero-book" className="h-12 w-9" /><span><span className="block font-medium">這週過得怎麼樣？</span><span className="block text-sm text-ink-soft">寫一句想記住的事</span></span></Link>}</div>
       </section>
 
       <div className="min-w-0 space-y-6">

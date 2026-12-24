@@ -13,7 +13,8 @@
     { "id": "garden", "name": "花園小屋", "level": 3, "x": 22, "y": 75.5, "width": 32, "cost": { "coins": 60, "wood": 8, "stone": 6 }, "art": "building-garden", "description": "多了三塊花圃，可以同時照顧六株花。" },
     { "id": "cafe", "name": "咖啡廳", "level": 5, "x": 80, "y": 69.5, "width": 33, "cost": { "coins": 150, "wood": 20, "stone": 14 }, "art": "building-cafe", "description": "午後會飄出肉桂的味道，窗邊的位子留給你。" },
     { "id": "library", "name": "圖書館", "level": 7, "x": 50, "y": 36.5, "width": 23, "cost": { "coins": 240, "wood": 30, "stone": 24 }, "art": "building-library", "description": "收著小鎮的每一頁日子，很安靜。" },
-    { "id": "plaza", "name": "廣場", "level": 10, "x": 55, "y": 83, "width": 31, "cost": { "coins": 360, "wood": 40, "stone": 40 }, "art": "building-plaza", "description": "大家會在噴泉旁邊聊天、曬太陽。" }
+    { "id": "plaza", "name": "廣場", "level": 10, "x": 55, "y": 83, "width": 31, "cost": { "coins": 360, "wood": 40, "stone": 40 }, "art": "building-plaza", "description": "大家會在噴泉旁邊聊天、曬太陽。" },
+    { "id": "flower-shop", "name": "花店", "level": 12, "x": 77, "y": 32.5, "width": 19, "cost": { "coins": 420, "wood": 44, "stone": 36, "flower": 12 }, "art": "building-flower-shop", "description": "門口擺滿一桶一桶的花，有幾束是你種的。" }
   ],
   "items": [
     { "id": "wood", "name": "木材", "category": "material", "art": "item-wood", "description": "完成任務會得到，用來蓋房子。" },
@@ -27,7 +28,9 @@
     { "id": "garden-table", "name": "庭園桌椅", "category": "furniture", "art": "furniture-garden-table", "width": 17, "price": { "coins": 35 }, "description": "適合一壺茶和一本書。" },
     { "id": "well", "name": "小水井", "category": "decor", "art": "decor-well", "width": 14, "price": { "coins": 45 }, "description": "井水很涼，花都靠它。" },
     { "id": "flower-arch", "name": "花拱門", "category": "decor", "art": "decor-flower-arch", "width": 17, "price": { "coins": 10, "flower": 4 }, "description": "用自己種的花紮成的拱門。" },
-    { "id": "cat", "name": "三花貓", "category": "collectible", "art": "character-cat", "width": 12, "price": { "coins": 60 }, "description": "牠決定住下來了，沒有問過任何人。" }
+    { "id": "cat", "name": "三花貓", "category": "collectible", "art": "character-cat", "width": 8.5, "price": { "coins": 60 }, "description": "牠決定住下來了，沒有問過任何人。" },
+    { "id": "rabbit", "name": "圍巾兔子", "category": "collectible", "art": "character-rabbit", "width": 6, "price": { "coins": 40, "flower": 4 }, "description": "聞到花香就來了，圍巾是自己織的。" },
+    { "id": "animals", "name": "小鳥和松鼠", "category": "collectible", "art": "character-animals", "width": 9.5, "price": { "coins": 50, "flower": 6 }, "description": "松鼠說橡果要分一半，小鳥還在考慮。" }
   ],
   "crops": [
     { "id": "daisy", "name": "小雛菊", "seedItem": "seed", "growHours": 24, "yield": 2 }

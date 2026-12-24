@@ -11,7 +11,7 @@ import { Art } from "../ui/art";
 import { Button, Sheet } from "../ui/kit";
 import { useFeedback } from "./feedback";
 
-const Ctx = createContext<{ openToday: () => void; unread: boolean } | null>(null);
+const Ctx = createContext<{ openToday: () => void; openList: () => void; unread: boolean } | null>(null);
 export const useMailbox = () => useContext(Ctx)!;
 
 export function MailboxProvider({ children }: { children: ReactNode }) {
@@ -29,7 +29,7 @@ export function MailboxProvider({ children }: { children: ReactNode }) {
   }
   const letter = view && view !== "list" ? view : null;
   return (
-    <Ctx.Provider value={{ openToday, unread: !todays }}>
+    <Ctx.Provider value={{ openToday, openList: () => setView("list"), unread: !todays }}>
       {children}
       <Sheet open={!!view} onClose={() => setView(null)} title={letter ? `${formatDate(letter.letterDate, today)}的信` : "以前的信"}
         footer={letter ? <><Button variant="outline" onClick={() => setView("list")}>以前的信</Button><Button className="flex-1" onClick={() => setView(null)}>收好</Button></> : <Button variant="outline" className="flex-1" onClick={() => (todays ? setView(todays) : openToday())}><ChevronLeft size={18} />今天的信</Button>}>

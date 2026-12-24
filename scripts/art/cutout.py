@@ -27,10 +27,10 @@ if "holes" in opt:                                 # 椅背、欄杆這類被框
     _, hl, hs, _ = cv2.connectedComponentsWithStats(((near < float(opt.get("near", 9))) & ~outer).astype(np.uint8), connectivity=4)
     for i in range(1, len(hs)):
         r = hl == i
-        if hs[i, 4] > 120:
-            mean = float((bg - im)[r].mean()); print("hole", hs[i][:5], round(mean, 1))
+        if hs[i, 4] > float(opt.get("area", 120)):
+            mean = float((bg - im)[r].mean()); hs[i, 4] > 120 and print("hole", hs[i][:5], round(mean, 1))
             if mean < hmax and hs[i, 1] < ymax and not (keepout[r] > 0).any():
-                g = cv2.dilate(r.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+                n = int(opt.get("grow", 5)); g = cv2.dilate(r.astype(np.uint8), np.ones((n, n), np.uint8)) > 0
                 a = np.where(g, np.minimum(a, np.clip((d - noise) / 46, 0, 1)), a)
 _, m, st, _ = cv2.connectedComponentsWithStats((a > .12).astype(np.uint8))  # 只留主體，去掉紙紋與飄散的煙
 parts = "parts" in sys.argv                              # 第 4 個參數 parts：保留散落的小東西

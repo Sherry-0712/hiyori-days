@@ -55,7 +55,7 @@ export default function AssetChecklist() {
       <section className="page my-4 px-5 py-4">
         <div className="flex items-baseline justify-between gap-3"><p className="font-story text-lg font-bold">勾選完成 {done} / {total}</p><p className="font-story text-2xl font-bold tabular-nums">{percent}%</p></div>
         <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-sage" style={{ width: `${percent}%` }} /></div>
-        <p className="mt-2 text-sm text-ink-soft">專案裡有 {real} 張正式圖，還缺 {total - real} 張。目前畫面上看到的是程式畫的暫代圖。</p>
+        <p className="mt-2 text-sm text-ink-soft">{real === total ? `${total} 張正式圖都到齊了。` : `專案裡有 ${real} 張正式圖，還缺 ${total - real} 張，缺的先用暫代圖。`}</p>
       </section>
       <div className="grid gap-3 md:grid-cols-[1fr_auto]">
         <label className="relative"><span className="sr-only">搜尋素材</span><Search size={18} className="absolute left-3 top-3.5 text-ink-soft" /><input type="search" className="field !pl-10" placeholder="搜尋名稱、用途或 Prompt" value={q} onChange={(e) => setQ(e.target.value)} /></label>

@@ -132,7 +132,7 @@ export interface FarmPlant {
   harvestedAt: string | null;
 }
 
-export type TransactionKind = "task" | "level" | "build" | "purchase" | "plant" | "harvest";
+export type TransactionKind = "task" | "level" | "build" | "purchase" | "plant" | "harvest" | "favor";
 
 export interface RewardTransaction {
   id: string;

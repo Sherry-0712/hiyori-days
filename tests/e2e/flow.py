@@ -78,7 +78,7 @@ with sync_playwright() as p:
     pg.goto(URL + "/inventory"); shot("18-inventory"); pg.goto(URL + "/review"); pg.wait_for_timeout(300); pg.screenshot(path=str(OUT / "19-review.png"), full_page=True); pg.goto(URL + "/settings"); shot("20-settings")
     before = data(); pg.reload(); pg.wait_for_timeout(300); assert data() == before; ok("重新整理資料還在")
 
-    pg.goto(URL + "/design/assets-checklist"); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); pg.wait_for_timeout(500); shot("21-assets"); pg.get_by_label("小水井的狀態").select_option("生成中"); pg.get_by_label("花拱門已完成").check(); pg.reload(); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); expect(pg.get_by_label("小水井的狀態")).to_have_value("generating"); ok("素材清單狀態會保存")
+    pg.goto(URL + "/design/assets-checklist"); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); pg.wait_for_timeout(500); shot("21-assets"); pg.get_by_label("兔子已完成").uncheck(); pg.reload(); expect(pg.get_by_text(re.compile(r"勾選完成 \d+ / 49"))).to_be_visible(); expect(pg.get_by_label("兔子已完成")).not_to_be_checked(); ok("素材清單狀態會保存")
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (400, 400), "white"); ImageDraw.Draw(im).ellipse((100, 100, 300, 300), fill="#A8B99B"); ImageDraw.Draw(im).ellipse((170, 170, 230, 230), fill="white"); im.save("/tmp/t.png")
     pg.get_by_role("button", name="打開木材").click(); pg.locator("dialog input[type=file]").set_input_files("/tmp/t.png")

@@ -218,6 +218,8 @@ export function plantSeed(plot: number, cropId: string) {
 }
 export const harvestPlant = (id: string) => store.commit((d) => ({ data: game.harvest(d, id, new Date()), ops: [rpc("harvest_plant", { p_id: id }, "收成")] }));
 
+export const helpResident = (key: string) => store.commit((d) => ({ data: game.helpFavor(d, key, new Date()) }));
+
 // ── 備份 ──
 /** Demo Mode 完整還原；雲端只匯入生活資料，遊戲進度由伺服器計算，不能匯入。 */
 export function importData(raw: AppData) {

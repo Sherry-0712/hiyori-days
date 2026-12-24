@@ -1,4 +1,5 @@
 "use client";
+import { Banner } from "@/components/town/sheets";
 import { TaskRow } from "@/components/agenda-row";
 import { Art } from "@/components/ui/art";
 import { Empty } from "@/components/ui/kit";
@@ -14,9 +15,12 @@ export function Overview() {
   const catMax = Math.max(1, ...s.categories.map((c) => c[1]));
   return (
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="page px-5 py-4 md:col-span-2">
+        <section className="page overflow-hidden md:col-span-2">
+          <Banner id="town-path" className="aspect-[3/1]! rounded-none! object-[50%_62%]" />
+          <div className="px-5 py-4">
           <h2 className="sr-only">完成數量</h2>
           <dl className="grid grid-cols-3 divide-x divide-line text-center">{([["今天", s.today], ["這週", s.week], ["這個月", s.month]] as const).map(([l, n]) => <div key={l}><dt className="text-sm text-ink-soft">{l}完成</dt><dd className="font-story text-4xl font-bold tabular-nums">{n}<span className="ml-1 text-base">件</span></dd></div>)}</dl>
+          </div>
         </section>
         <section className="page px-5 py-4">
           <h2 className="mb-3 text-lg">最近七天</h2>

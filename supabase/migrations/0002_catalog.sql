@@ -11,7 +11,9 @@ insert into public.item_types (id, name, category, price) values
   ('garden-table', '庭園桌椅', 'furniture', '{"coins":35}'),
   ('well', '小水井', 'decor', '{"coins":45}'),
   ('flower-arch', '花拱門', 'decor', '{"coins":10,"flower":4}'),
-  ('cat', '三花貓', 'collectible', '{"coins":60}')
+  ('cat', '三花貓', 'collectible', '{"coins":60}'),
+  ('rabbit', '圍巾兔子', 'collectible', '{"coins":40,"flower":4}'),
+  ('animals', '小鳥和松鼠', 'collectible', '{"coins":50,"flower":6}')
 on conflict (id) do update set name = excluded.name, category = excluded.category, price = excluded.price;
 
 insert into public.building_types (id, name, unlock_level, default_x, default_y, cost) values
@@ -20,7 +22,8 @@ insert into public.building_types (id, name, unlock_level, default_x, default_y,
   ('garden', '花園小屋', 3, 22, 75.5, '{"coins":60,"wood":8,"stone":6}'),
   ('cafe', '咖啡廳', 5, 80, 69.5, '{"coins":150,"wood":20,"stone":14}'),
   ('library', '圖書館', 7, 50, 36.5, '{"coins":240,"wood":30,"stone":24}'),
-  ('plaza', '廣場', 10, 55, 83, '{"coins":360,"wood":40,"stone":40}')
+  ('plaza', '廣場', 10, 55, 83, '{"coins":360,"wood":40,"stone":40}'),
+  ('flower-shop', '花店', 12, 77, 32.5, '{"coins":420,"wood":44,"stone":36,"flower":12}')
 on conflict (id) do update set name = excluded.name, unlock_level = excluded.unlock_level, default_x = excluded.default_x, default_y = excluded.default_y, cost = excluded.cost;
 
 insert into public.crop_definitions (id, name, seed_item_id, grow_hours, yield) values
@@ -37,7 +40,7 @@ insert into public.achievements (id, name, description, rule) values
   ('late-is-fine', '晚一點也沒關係', '延期過的任務，後來完成了', '{"target":1}'),
   ('together', '一起的時光', '和別人赴了 3 次約', '{"target":3}'),
   ('first-build', '小鎮動工', '蓋好第一棟新建築', '{"target":1}'),
-  ('all-build', '完整的小鎮', '六棟建築都蓋好了', '{"target":6}'),
+  ('all-build', '完整的小鎮', '七棟建築都蓋好了', '{"target":7}'),
   ('level-5', '小鎮長大了', '升到 Lv.5', '{"target":5}'),
   ('level-10', '熱鬧的廣場', '升到 Lv.10', '{"target":10}'),
   ('first-decor', '佈置的開始', '在小鎮擺上第一件東西', '{"target":1}'),
@@ -45,6 +48,7 @@ insert into public.achievements (id, name, description, rule) values
   ('first-harvest', '開花了', '第一次收成花朵', '{"target":1}'),
   ('harvest-10', '綠手指', '收成 10 次', '{"target":10}'),
   ('cat', '貓選的家', '三花貓住進小鎮', '{"target":1}'),
+  ('favors', '好鄰居', '幫居民 5 次小忙', '{"target":5}'),
   ('letters-7', '郵差的朋友', '看過 7 封信', '{"target":7}'),
   ('weekly-1', '寫下來的一週', '寫了第一篇每週回顧', '{"target":1}'),
   ('weekly-8', '日子的書', '寫了 8 篇每週回顧', '{"target":8}')

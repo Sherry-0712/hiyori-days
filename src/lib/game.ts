@@ -5,6 +5,7 @@
  */
 import { BONUS_EXP, BUILDINGS, CROPS, type Cost, DIFFICULTY, LEVEL_UP_ITEMS, PLOTS, SLOTS, buildingType, expToNext, itemType } from "./catalog";
 import { zonedParts } from "./date";
+import { activeFavor } from "./residents";
 import { newId } from "./id";
 import type { AppData, PlayerStats, RewardTransaction, Task, TaskItem } from "./types";
 
@@ -166,6 +167,17 @@ export function harvest(data: AppData, id: string, at: Date): AppData {
     ...data, inventory: addItems(data.inventory, { flower: crop.yield }),
     plants: data.plants.map((x) => (x.id === id ? { ...x, harvestedAt: at.toISOString() } : x)),
     transactions: [...data.transactions, tx(data, at, { idempotencyKey: `harvest:${id}`, kind: "harvest", label: `收成${crop.name}`, items: { flower: crop.yield } })],
+  };
+}
+
+/** 幫居民一個小忙：key 對不上目前的請求（連點、另一個分頁已經幫過）就什麼都不做。 */
+export function helpFavor(data: AppData, key: string, at: Date): AppData {
+  const f = activeFavor(data, zonedParts(at, data.profile.timezone).date);
+  if (!f || f.key !== key) return data;
+  const p = pay(data, f.cost);
+  return {
+    ...p.data, stats: { ...p.data.stats, coins: p.data.stats.coins + f.coins },
+    transactions: [...data.transactions, tx(data, at, { idempotencyKey: key, kind: "favor", label: `幫了${f.resident.name}一個忙`, coins: f.coins, items: p.spent })],
   };
 }
 

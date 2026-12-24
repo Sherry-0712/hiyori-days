@@ -15,7 +15,7 @@ export function weekSummary(data: AppData, start: string, today: string) {
     end, done, events, people,
     top: [...categories].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
     exp: tx.reduce((n, t) => n + t.exp, 0),
-    town: tx.filter((t) => t.kind === "build" || t.kind === "level" || t.kind === "harvest" || (t.kind === "purchase" && !t.items.seed)).map((t) => t.label),
+    town: tx.filter((t) => t.kind === "build" || t.kind === "level" || t.kind === "harvest" || t.kind === "favor" || (t.kind === "purchase" && !t.items.seed)).map((t) => t.label),
     note: data.weeklyReviews.find((w) => w.weekStart === start)?.note ?? "",
   };
 }
